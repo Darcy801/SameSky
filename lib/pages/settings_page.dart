@@ -158,7 +158,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
     final sky = context.watch<SkyModel>();
-    final t = AppText(settings.english);
+    final t = AppText(settings.lang);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF9FBFD),
@@ -198,14 +198,20 @@ class _SettingsPageState extends State<SettingsPage> {
                         const Spacer(),
                         _LanguageChip(
                           label: '中文',
-                          selected: !settings.english,
-                          onTap: () => settings.setEnglish(false),
+                          selected: settings.lang == 'zh',
+                          onTap: () => settings.setLang('zh'),
                         ),
                         const SizedBox(width: 6),
                         _LanguageChip(
                           label: 'EN',
-                          selected: settings.english,
-                          onTap: () => settings.setEnglish(true),
+                          selected: settings.lang == 'en',
+                          onTap: () => settings.setLang('en'),
+                        ),
+                        const SizedBox(width: 6),
+                        _LanguageChip(
+                          label: 'РУ',
+                          selected: settings.lang == 'ru',
+                          onTap: () => settings.setLang('ru'),
                         ),
                       ],
                     ),

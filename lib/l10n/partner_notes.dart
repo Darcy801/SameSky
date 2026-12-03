@@ -28,7 +28,26 @@ const List<String> kPartnerNotesEn = [
   'Good night — remember to eat tomorrow.',
 ];
 
-String partnerNoteText(int index, bool english) {
-  final list = english ? kPartnerNotesEn : kPartnerNotesZh;
+const List<String> kPartnerNotesRu = [
+  'Сегодня прошёл мимо цветущего дерева и вспомнил тебя.',
+  'Ещё на работе, окна гаснут одно за другим.',
+  'Здесь дождь, а зонт остался в офисе.',
+  'Нашёл лапшичную, где вкус как у тебя.',
+  'Устал, но всё равно хотел рассказать тебе о дне.',
+  'Только что поднял голову — облака красивые.',
+  'Старая песня на повторе всю дорогу домой.',
+  'День был тяжёлый, но я в порядке.',
+  'Такая погода, что хочется гулять с тобой.',
+  'Купил тот йогурт, о котором ты говорила.',
+  'Чуть не проспал и бежал на поезд.',
+  'Спокойной ночи, не забудь поесть завтра.',
+];
+
+String partnerNoteText(int index, String lang) {
+  final list = lang == 'ru'
+      ? kPartnerNotesRu
+      : lang == 'en'
+          ? kPartnerNotesEn
+          : kPartnerNotesZh;
   return list[index % list.length];
 }

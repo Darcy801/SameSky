@@ -22,7 +22,7 @@ class HomePage extends StatelessWidget {
     final settings = context.watch<SettingsModel>();
     final sky = context.watch<SkyModel>();
     final weather = context.watch<WeatherModel>();
-    final t = AppText(settings.english);
+    final t = AppText(settings.lang);
 
     final myCity = settings.myCity;
     final partnerCity = settings.partnerCity;

@@ -9,14 +9,16 @@ import '../models/city.dart';
 class SettingsModel extends ChangeNotifier {
   static const String storageKey = 'sky_settings';
 
-  bool _english = false;
+  String _lang = 'zh';
   String _myCityId = 'shanghai';
   String _partnerCityId = 'london';
   bool _worldEnabled = true;
   bool _loaded = false;
   Future<void>? _loading;
 
-  bool get english => _english;
+  /// 界面语言：'zh' 中文、'en' 英文、'ru' 俄语。
+  String get lang => _lang;
+  bool get english => _lang != 'zh';
   String get myCityId => _myCityId;
   String get partnerCityId => _partnerCityId;
   bool get worldEnabled => _worldEnabled;
@@ -33,7 +35,8 @@ class SettingsModel extends ChangeNotifier {
       final raw = prefs.getString(storageKey);
       if (raw != null) {
         final map = jsonDecode(raw) as Map<String, dynamic>;
-        _english = map['english'] as bool? ?? false;
+        _lang = map['lang'] as String? ??
+            ((map['english'] as bool? ?? false) ? 'en' : 'zh');
         _myCityId = map['myCity'] as String? ?? 'shanghai';
         _partnerCityId = map['partnerCity'] as String? ?? 'london';
         _worldEnabled = map['world'] as bool? ?? true;
@@ -45,12 +48,14 @@ class SettingsModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setEnglish(bool value) async {
-    if (_english == value) return;
-    _english = value;
+  Future<void> setLang(String value) async {
+    if (_lang == value) return;
+    _lang = value;
     notifyListeners();
     await _persist();
   }
+
+  Future<void> setEnglish(bool value) => setLang(value ? 'en' : 'zh');
 
   Future<void> setMyCity(String id) async {
     if (_myCityId == id) return;
@@ -78,7 +83,8 @@ class SettingsModel extends ChangeNotifier {
     await prefs.setString(
       storageKey,
       jsonEncode({
-        'english': _english,
+        'lang': _lang,
+        'english': _lang == 'en',
         'myCity': _myCityId,
         'partnerCity': _partnerCityId,
         'world': _worldEnabled,

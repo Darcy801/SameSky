@@ -87,7 +87,7 @@ class _MemoriesPageState extends State<MemoriesPage> {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
     final sky = context.watch<SkyModel>();
-    final t = AppText(settings.english);
+    final t = AppText(settings.lang);
 
     return Container(
       decoration: const BoxDecoration(
@@ -421,7 +421,7 @@ class _MemoriesPageState extends State<MemoriesPage> {
             mood: partnerMood,
             note: partnerIndex == null
                 ? null
-                : partnerNoteText(partnerIndex, english),
+                : partnerNoteText(partnerIndex, t.lang),
             placeholder: t.partnerMissing,
             accent: SkyColors.pinkDeep,
             t: t,

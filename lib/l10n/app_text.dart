@@ -1,12 +1,20 @@
 import '../models/sky_entry.dart';
 
-/// 中英双语文案。语言切换直接换一个 AppText 实例，页面不需要重建模型。
+/// 中、英、俄三语文案。语言切换直接换一个 AppText 实例，页面不需要重建模型。
+/// 俄语是一带一路沿线的常用语种，用来满足课程的大作业要求。
 class AppText {
-  const AppText(this.english);
+  const AppText(this.lang);
 
-  final bool english;
+  /// 'zh' / 'en' / 'ru'
+  final String lang;
 
-  String _pick(String zh, String en) => english ? en : zh;
+  /// 日期、城市名这类格式化文本沿用英文写法。
+  bool get english => lang != 'zh';
+
+  String _pick(String zh, String en) {
+    if (lang == 'ru') return _ru[en] ?? en;
+    return lang == 'en' ? en : zh;
+  }
 
   String get appName => 'SameSky';
   String get appNameZh => '同一天空';
@@ -21,14 +29,18 @@ class AppText {
   String get me => _pick('我', 'Me');
   String get partner => _pick('TA', 'Them');
 
-  String togetherDay(int days) =>
-      _pick('一起记录的第 $days 天', 'Day $days under one sky');
+  String togetherDay(int days) {
+    if (lang == 'ru') return 'День $days под одним небом';
+    return _pick('一起记录的第 $days 天', 'Day $days under one sky');
+  }
   String get notPaired =>
       _pick('还没有配对，去配对吧', 'Not paired yet — pair now');
   String get waitingPair => _pick('等待配对', 'Waiting');
 
-  String recordedToday(int count) =>
-      _pick('今日记录 $count/1', 'Today $count/1');
+  String recordedToday(int count) {
+    if (lang == 'ru') return 'Сегодня $count/1';
+    return _pick('今日记录 $count/1', 'Today $count/1');
+  }
   String get worldMood => _pick('世界心情', 'World mood');
 
   String mood(Mood mood) {
@@ -156,10 +168,15 @@ class AppText {
   String get partnerNoteHint =>
       _pick('TA 这部分由课程版模拟生成', 'Their side is simulated in this build');
 
-  String memoryStats(int sameDays, int streak) => _pick(
-        '本月同频 $sameDays 天 · 连续记录 $streak 天',
-        '$sameDays in tune this month · $streak-day streak',
-      );
+  String memoryStats(int sameDays, int streak) {
+    if (lang == 'ru') {
+      return 'В унисон $sameDays дн. · $streak дн. подряд';
+    }
+    return _pick(
+      '本月同频 $sameDays 天 · 连续记录 $streak 天',
+      '$sameDays in tune this month · $streak-day streak',
+    );
+  }
   String get sameDayTag => _pick('同频', 'In tune');
   String get apartDayTag => _pick('错位', 'Drifting');
 
@@ -168,7 +185,12 @@ class AppText {
     if (mine == null) return _pick('这天只有 TA 写了', 'Only they wrote this day');
     if (theirs == null) return _pick('这天只有你写了', 'Only you wrote this day');
     if (mine == theirs) {
-      return _pick('今天同频，你们都是${mood(mine)}', 'In tune today — both ${mood(mine)}');
+      return lang == 'ru'
+          ? 'Сегодня в унисон — оба ${mood(mine)}'
+          : _pick('今天同频，你们都是${mood(mine)}', 'In tune today — both ${mood(mine)}');
+    }
+    if (lang == 'ru') {
+      return 'Немного врозь — ты ${mood(mine)}, они ${mood(theirs)}';
     }
     return _pick(
       '今天有点错位：你${mood(mine)}，TA ${mood(theirs)}',
@@ -194,8 +216,10 @@ class AppText {
   String get pairInvalid => _pick('请输入 4 位数字邀请码', 'Enter the 4-digit code');
   String get pairSelf =>
       _pick('这是你自己的邀请码', 'That is your own code');
-  String pairedDays(int days) =>
-      _pick('已配对 · 一起 $days 天', 'Paired · $days days together');
+  String pairedDays(int days) {
+    if (lang == 'ru') return 'Связаны · $days дн. вместе';
+    return _pick('已配对 · 一起 $days 天', 'Paired · $days days together');
+  }
   String get unpair => _pick('解除配对', 'Unpair');
   String get unpairConfirm => _pick(
         '解除后 TA 的心情和日历里的记录都会隐藏，确定吗？',
@@ -216,6 +240,7 @@ class AppText {
   String get language => _pick('界面语言', 'Language');
   String get languageZh => _pick('中文', 'Chinese');
   String get languageEn => _pick('英文', 'English');
+  String get languageRu => _pick('俄语', 'Russian');
   String get myCity => _pick('我的城市', 'My city');
   String get partnerCity => _pick('TA 的城市', 'Their city');
   String get worldSwitch => _pick('世界心情', 'World mood');
@@ -243,3 +268,132 @@ class AppText {
   String get days => _pick('天', 'd');
   String get hoursAgo => _pick('分钟前更新', 'min ago');
 }
+
+/// 英文文案到俄语的对照表。带参数的句子在方法里单独处理。
+const Map<String, String> _ru = {
+  'a weather station for two': 'погодная станция для двоих',
+  'Sky': 'Небо',
+  'Record': 'Запись',
+  'Memories': 'Воспоминания',
+  'Our Sky': 'Наше небо',
+  'Me': 'Я',
+  'Them': 'Партнёр',
+  'Not paired yet — pair now': 'Пока не связаны',
+  'Waiting': 'Ждём пару',
+  'World mood': 'Мир',
+  'Sunny': 'Солнечно',
+  'Cloudy': 'Пасмурно',
+  'Rainy': 'Дождь',
+  'Storm': 'Гроза',
+  'Snowy': 'Снег',
+  'No weather here yet': 'Здесь пока нет погоды',
+  'Their sky is not connected yet': 'Их небо ещё не связано',
+  'The sun is out here': 'Здесь выглянуло солнце',
+  'Clouds are gathering here': 'Здесь сгущаются облака',
+  'It is raining here': 'Здесь идёт дождь',
+  'Thunder over here': 'Здесь гроза',
+  'It is snowing here': 'Здесь идёт снег',
+  'The sun is out on your side': 'У тебя выглянуло солнце',
+  'Clouds are gathering there': 'У тебя сгущаются облака',
+  'It is raining on your side': 'У тебя идёт дождь',
+  'Thunder over there': 'У тебя гроза',
+  'It is snowing there': 'У тебя идёт снег',
+  'Two cities, two time zones, one sky':
+      'Два города, два часовых пояса, одно небо',
+  'Part of the sky is from cache': 'Часть неба из кэша',
+  'Tap to pair': 'Нажми, чтобы связать',
+  'Their sky is still empty': 'Их небо пока пустое',
+  'min ago': 'мин назад',
+  'Just updated': 'Только что обновлено',
+  'Mobile App Development · Lesson 10 / 11':
+      'Мобильная разработка · Уроки 10 / 11',
+  'Record today': 'Запись дня',
+  "Today's mood": 'Настроение дня',
+  'A line about today, or how you feel…':
+      'Строка о дне или о том, что чувствуешь…',
+  'City': 'Город',
+  'Local time': 'Местное время',
+  'Saved locally, then synced to them (simulated)':
+      'Сохраняется локально, затем синхронизируется (имитация)',
+  'Send to the sky': 'Отправить в небо',
+  'Update today': 'Обновить сегодня',
+  'Already recorded today — edit it': 'Сегодня уже записано — можно изменить',
+  'Pick a mood first': 'Сначала выбери настроение',
+  'Write a line before sending': 'Напиши строку перед отправкой',
+  'Saved and synced': 'Сохранено и отправлено',
+  'Up to 80 characters': 'До 80 символов',
+  "Today's world mood": 'Настроение мира сегодня',
+  'Four cities, one shared day, seen as a mood cross-section':
+      'Четыре города, один день — срез настроения',
+  'Fetching the sky…': 'Загружаем небо…',
+  'Sky not reachable': 'Небо недоступно',
+  'Retry': 'Повторить',
+  'Last saved sky': 'Сохранённое небо',
+  'Updated': 'Обновлено',
+  'Pull down to reconnect': 'Потяни вниз, чтобы обновить',
+  'World mood is off — enable it in settings':
+      'Настроение мира выключено — включи в настройках',
+  'World mood borrows local weather as a metaphor, not real user data.':
+      'Настроение мира — метафора местной погоды, а не данные пользователей.',
+  'Clear': 'Ясно',
+  'Overcast': 'Пасмурно',
+  'Rain': 'Дождь',
+  'Memory calendar': 'Календарь воспоминаний',
+  'Tap a day to see both sides': 'Нажми на день — увидишь оба настроения',
+  'Two notes on one day': 'Две записи в один день — значит вместе',
+  'Today': 'Сегодня',
+  'Nothing recorded this day': 'В этот день записей нет',
+  'Mine': 'Моя запись',
+  'Theirs': 'Их запись',
+  'Their side is simulated in this build':
+      'Их сторона сгенерирована в учебной версии',
+  'In tune': 'В унисон',
+  'Drifting': 'Не совпали',
+  'Only they wrote this day': 'В этот день писали только они',
+  'Only you wrote this day': 'В этот день писал только ты',
+  'My day': 'Мой день',
+  'From them': 'От них',
+  'Nothing from you this day': 'В этот день ты ещё не писал',
+  'They left nothing this day': 'Они ничего не оставили в этот день',
+  'Pair': 'Связать',
+  'My invite code': 'Мой код',
+  'Share it so you share one sky': 'Отправь код, чтобы увидеть одно небо',
+  'Enter their code': 'Введи их код',
+  'Pair now': 'Связать',
+  'Paired — skies connected': 'Связано — небеса соединились',
+  'Enter the 4-digit code': 'Введи 4 цифры кода',
+  'That is your own code': 'Это твой собственный код',
+  'Unpair': 'Отвязать',
+  'Their mood and calendar entries will be hidden. Continue?':
+      'Их настроение и записи будут скрыты. Продолжить?',
+  'Cancel': 'Отмена',
+  'Confirm': 'ОК',
+  'Pairing lives on this device; the course build mocks the server.':
+      'Связка хранится на этом устройстве; сервер имитируется.',
+  'New code': 'Другой код',
+  'Copy': 'Копировать',
+  'Code copied': 'Код скопирован',
+  'Settings': 'Настройки',
+  'Language': 'Язык',
+  'Chinese': 'Китайский',
+  'English': 'Английский',
+  'Russian': 'Русский',
+  'My city': 'Мой город',
+  'Their city': 'Их город',
+  'Show four cities on home and world':
+      'Четыре города на главной и в мире',
+  'Data': 'Данные',
+  'Clear local data': 'Очистить данные',
+  'All moods, notes and pairing will be deleted.':
+      'Все настроения, записи и связка будут удалены.',
+  'Local data cleared': 'Данные очищены',
+  'Entries, pairing and cache live in shared_preferences on this device.':
+      'Записи, связка и кэш хранятся в shared_preferences на устройстве.',
+  'Not set': 'Не задан',
+  'Choose a city': 'Выбери город',
+  'Back': 'Назад',
+  'Close': 'Закрыть',
+  'Recorded today': 'Сегодня записано',
+  'Not recorded yet': 'Сегодня ещё нет записи',
+  'd': 'дн.',
+};

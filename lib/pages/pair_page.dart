@@ -82,7 +82,7 @@ class _PairPageState extends State<PairPage> {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
     final sky = context.watch<SkyModel>();
-    final t = AppText(settings.english);
+    final t = AppText(settings.lang);
 
     return Scaffold(
       backgroundColor: const Color(0xFFFAF7FA),

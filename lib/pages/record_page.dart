@@ -101,7 +101,7 @@ class _RecordPageState extends State<RecordPage> {
     final settings = context.watch<SettingsModel>();
     final sky = context.watch<SkyModel>();
     final weather = context.watch<WeatherModel>();
-    final t = AppText(settings.english);
+    final t = AppText(settings.lang);
 
     final today = DateTime.now();
     final recorded = sky.hasEntry(today);

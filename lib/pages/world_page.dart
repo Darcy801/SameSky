@@ -51,7 +51,7 @@ class _WorldPageState extends State<WorldPage> {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
     final weather = context.watch<WeatherModel>();
-    final t = AppText(settings.english);
+    final t = AppText(settings.lang);
 
     final cities = kWorldCityIds.map(cityById).toList();
     final hasData = cities.any((c) => weather.weatherFor(c.id) != null);

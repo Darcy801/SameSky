@@ -33,7 +33,7 @@ class _AppShellState extends State<AppShell> {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsModel>();
-    final t = AppText(settings.english);
+    final t = AppText(settings.lang);
 
     return Scaffold(
       body: IndexedStack(
