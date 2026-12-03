@@ -16,7 +16,7 @@ class SettingsModel extends ChangeNotifier {
   bool _loaded = false;
   Future<void>? _loading;
 
-  /// 界面语言：'zh' 中文、'en' 英文、'ru' 俄语。
+  /// 界面语言：'zh' 中文、'en' 英文、'th' 泰语。
   String get lang => _lang;
   bool get english => _lang != 'zh';
   String get myCityId => _myCityId;

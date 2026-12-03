@@ -209,9 +209,9 @@ class _SettingsPageState extends State<SettingsPage> {
                         ),
                         const SizedBox(width: 6),
                         _LanguageChip(
-                          label: 'РУ',
-                          selected: settings.lang == 'ru',
-                          onTap: () => settings.setLang('ru'),
+                          label: 'TH',
+                          selected: settings.lang == 'th',
+                          onTap: () => settings.setLang('th'),
                         ),
                       ],
                     ),
