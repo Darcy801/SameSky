@@ -2,6 +2,15 @@
 
 双人异地情侣心情气象台。异地的两个人各自记录今天的心情天气，配对后能看到对方那天的心情和一句话，也能看到四个时区城市真实天气聚合成的"世界今天的心情"。
 
+## 下载安装
+
+扫码直达 GitHub Release 页，下载 `app-release.apk` 安装到 Android 手机即可（无需应用商店）：
+
+![Release 二维码](screenshots/qr_release.png)
+
+Release 地址：https://github.com/Darcy801/SameSky/releases/latest
+
+
 ## 六个页面
 
 - 我们的天空：我 / TA 两张卡片并置，显示心情、温度、当地时间和一句描述
@@ -65,7 +74,7 @@ Web 预览：`flutter run -d chrome`；打包：`flutter build apk --release`。
 
 ```
 lib/
-  l10n/        中英俄文案、模拟留言
+  l10n/        中英泰文案、模拟留言
   models/      心情记录、城市、天气模型
   services/    Open-Meteo 请求
   state/       SettingsModel / SkyModel / WeatherModel
