@@ -1,0 +1,24 @@
+name: Release APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apk/app-release.apk"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create or update Release v1.0.0 and attach APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 || \
+            gh release create v1.0.0 --title "SameSky 同一天空 v1.0.0" \
+            --notes "双人异地情侣心情气象台。下载附件 app-release.apk 安装到 Android 手机即可。"
+          gh release upload v1.0.0 apk/app-release.apk --clobber
